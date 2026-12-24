@@ -1,0 +1,38 @@
+{
+  "equipment_id": "SAN-LAB-2000",
+  "model": "SAN-LAB 2000 (baie fictive double contrôleur A/B)",
+  "history": [
+    {
+      "ticket_id": "INC-104",
+      "equipment_id": "SAN-LAB-2000",
+      "date": "2026-09-18",
+      "asset": "Fabric A",
+      "observation": "Perte temporaire de chemin HBA1 ; surveillance",
+      "status": "clos"
+    },
+    {
+      "ticket_id": "INC-117",
+      "equipment_id": "SAN-LAB-2000",
+      "date": "2026-10-02",
+      "asset": "Disque B03",
+      "observation": "Pre-alerte ; examen du groupe de protection",
+      "status": "ouvert"
+    },
+    {
+      "ticket_id": "INC-125",
+      "equipment_id": "SAN-LAB-2000",
+      "date": "2026-10-20",
+      "asset": "Volume VOL-DB",
+      "observation": "Capacite a 88 % ; analyse de tendance",
+      "status": "ouvert"
+    },
+    {
+      "ticket_id": "INC-130",
+      "equipment_id": "SAN-LAB-2000",
+      "date": "2026-10-25",
+      "asset": "Controleur B",
+      "observation": "Evenement non reproductible ; suivi",
+      "status": "clos"
+    }
+  ]
+}

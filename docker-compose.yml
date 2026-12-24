@@ -1,0 +1,72 @@
+services:
+  qdrant:
+    image: qdrant/qdrant:latest
+    container_name: maintidoc-qdrant
+    ports:
+      - "6333:6333"
+      - "6334:6334"
+    volumes:
+      - qdrant_storage:/qdrant/storage
+    restart: unless-stopped
+
+  mlflow:
+    build: .
+    container_name: maintidoc-mlflow
+    command: >
+      mlflow ui
+      --backend-store-uri sqlite:////app/data/mlflow.db
+      --host 0.0.0.0
+      --port 5000
+    ports:
+      - "5000:5000"
+    volumes:
+      - ./data:/app/data
+    restart: unless-stopped
+
+  api:
+    build: .
+    container_name: maintidoc-api
+    env_file:
+      - .env
+    environment:
+      - QDRANT_URL=http://qdrant:6333
+      - OLLAMA_HOST=http://host.docker.internal:11434
+      - MLFLOW_TRACKING_URI=sqlite:////app/data/mlflow.db
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./data:/app/data
+      - ./mcp_server:/app/mcp_server
+    depends_on:
+      - qdrant
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    restart: unless-stopped
+
+  ui:
+    build: .
+    container_name: maintidoc-ui
+    command: >
+      streamlit run app.py
+      --server.port 8501
+      --server.address 0.0.0.0
+    env_file:
+      - .env
+    environment:
+      - QDRANT_URL=http://qdrant:6333
+      - OLLAMA_HOST=http://host.docker.internal:11434
+      - FASTAPI_URL=http://api:8000
+    ports:
+      - "8501:8501"
+    volumes:
+      - ./data:/app/data
+      - ./mcp_server:/app/mcp_server
+    depends_on:
+      - qdrant
+      - api
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    restart: unless-stopped
+
+volumes:
+  qdrant_storage:

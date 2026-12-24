@@ -1,0 +1,12 @@
+.env
+__pycache__/
+*.py[cod]
+.pytest_cache/
+qdrant_data/
+data/images/
+data/bm25_index.json
+data/audit_logs.jsonl
+data/models/
+mcp_server/created_tickets.json
+mlflow.db
+mlruns/

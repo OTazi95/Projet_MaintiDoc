@@ -1,0 +1,9 @@
+.env
+__pycache__/
+*.py[cod]
+.pytest_cache/
+qdrant_data/
+mlruns/
+mlflow.db
+legacy/
+*.ipynb
